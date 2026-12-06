@@ -8,6 +8,7 @@ só vai para o ANALISE dele. Versão completa com datas e projetos: `historico/A
 - Toda voz gerada: `check_voz.py` (transcrição local) antes de seguir; erro persistente em palavra difícil → reescrever
   com palavra fácil de dizer e gravar 3 tomadas, ficar com a de menor diferença. Conferir som inventado no fim do bloco.
 - Fala natural (gravação, voz clonada) quase nunca bate com a pontuação: rodar `align.py` e usar `cueW`.
+- Legenda (`<Legenda />`): quebra de página por pausa ≥ 300 ms; com 420 (padrão do snapcn) o fim de uma frase colava no começo da próxima.
 - Fato a corrigir num roteiro → bloco próprio (regravar custa 1 requisição).
 - Leitura solene/dramática (VoxCPM `controle`) fica ~2 palavras/s: 32 palavras deram 16 s, não 13. Orçar a duração com a
   taxa do tom pedido, não a média.

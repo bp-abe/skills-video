@@ -116,6 +116,11 @@ brief → roteiro → voz → medir → som + batidas → assets → storyboard 
 - **Núcleo neutro** do template: `tema.ts` (cores e fontes do vídeo), `lib.ts` (tempo, formato, batidas, molas),
   `stage.tsx` (`SceneStack` com `corte`/`wipe`/`zoom` ou transição própria `TransFn`, `Sheet`, `Soundtrack`, `sfxVar`),
   `acabamento.tsx`. Peças prontas ficam na `biblioteca/componentes/`, opcionais, abertas só depois do conceito.
+- **Legenda palavra a palavra** (opcional): `<Legenda />` de `src/legenda.tsx`, como última camada do `Video.tsx`.
+  Usa o `WordCaptions` do snapcn (MIT, `src/components/snap-cn/`) com os tempos do `words.json` (rodar `align.py`).
+  Preset `hormozi` por padrão (o mais legível no 9:16); cores vêm do `tema.ts`. Sem importar, nada carrega.
+  Outros componentes do snapcn: `npx shadcn@latest add @snapcn/<nome>` (o alias `@/` e o `components.json` já estão no template);
+  passar `accentColor`/`fontSize` em cada um, porque os padrões são do 16:9 e alguns ignoram o tema.
 - Toda animação sai do frame (`useCurrentFrame` + `interpolate`/`mola`); `interpolate` sempre com
   `extrapolateLeft/Right: 'clamp'`; nunca `transition`/`animation` de CSS (não aparecem no render).
 - Pacotes `@remotion/*` 4.0.528 no template (transitions, paths, shapes, noise, motion-blur, lottie, three,
